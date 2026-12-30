@@ -1,0 +1,23 @@
+name: Publicar invitación
+on: workflow_dispatch
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: mkdir public && cp index.html public/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: publish
+        uses: actions/deploy-pages@v4
